@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>血色王冠 · 制作与授权</title>
+  <style>
+    html { background: #211b23; color: #efe3cf; font: 18px/1.6 Georgia, "Songti SC", serif; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.15rem; }
+    a { color: #edcc95; text-underline-offset: .2em; }
+    h1, h2 { font-weight: 500; line-height: 1.25; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .4rem; }
+    p, ul { margin: .3rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../choose.html" data-en="← Back to games">← 返回游戏选择</a>
+    <h1 data-en="The Bloodstained Crown">血色王冠</h1>
+    <h2 data-en="Game engine">游戏引擎</h2>
+    <p>Godot Engine 4.7.2</p>
+    <ul>
+      <li><a href="licenses/GODOT_LICENSE.txt" data-en="Godot Engine · MIT License">Godot Engine · MIT 许可证</a></li>
+      <li><a href="licenses/GODOT_COMPONENTS.txt" data-en="Godot third-party notices">Godot 第三方组件授权</a></li>
+      <li><a href="https://godotengine.org/license/" data-en="Godot’s licensing information">Godot 官方授权说明</a></li>
+    </ul>
+    <h2 data-en="Typefaces">游戏字体</h2>
+    <ul>
+      <li><a href="licenses/pirata-one.txt">Pirata One</a></li>
+      <li><a href="licenses/almendra.txt">Almendra</a></li>
+      <li><a href="licenses/ma-shan-zheng.txt">Ma Shan Zheng</a></li>
+      <li><a href="licenses/noto-sans-sc.txt">Noto Sans SC</a></li>
+    </ul>
+  </main>
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('pttlb_prefs') || '{}').lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = 'The Bloodstained Crown · Credits';
+        for (const element of document.querySelectorAll('[data-en]')) element.textContent = element.dataset.en;
+      }
+    } catch {}
+  </script>
+</body>
+</html>

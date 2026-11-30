@@ -1,20 +1,21 @@
 # PttLB 网站
 
-基于设计稿（`picture/` 下的 SVG）用原生 **HTML + CSS + JavaScript** 构建的游戏官网。页面间采用**单页软导航**（fetch + History API），切换不刷新页面；并已做**手机适配**（竖屏铺满屏幕、背景 cover、触摸支持、更大的点按目标）。
+基于设计稿（`picture/` 下的 SVG）用原生 **HTML + CSS + JavaScript** 构建的游戏官网。站点菜单间采用**单页软导航**（fetch + History API），切换不刷新页面；并已做**手机适配**（竖屏铺满屏幕、背景 cover、触摸支持、更大的点按目标）。
 
 ## 页面结构
 
 | 文件 | 说明 |
 | --- | --- |
 | `index.html` | 首页（入口壳），使用 `first_page.svg` 的视觉风格；底部中间的 "tap to start"（外观与原始设计完全一致）现在是真实按钮 → 选择页 |
-| `choose.html` | 选择页，使用 `choose_page.svg` 的视觉风格；中间三个独立小框，鼠标悬停变大并展示文字；点击最左侧框 → PttLB 页 |
+| `choose.html` | 故事选择页。从左到右依次为 PttLB、The Last Carnival 和《血色王冠》。 |
+| `games/bloodstained-crown/index.html` | 《血色王冠》Godot 网页版。可在浏览器内开始单人冒险或同机双人合作、对战。 |
 | `pttlb.html` | PttLB 主菜单，使用 `PttLB_page.svg` 的视觉风格；Play Now / Gameshowcase / Download / About Us 四个按钮 |
 | `play.html` | 「开始游戏」子页面 |
 | `gameshowcase.html` | 「游戏展示」子页面 |
 | `download.html` | 「下载游戏」子页面 |
 | `about.html` | 「关于我们」子页面 |
 
-> 除 `index.html` 外，其余文件既是完整可独立打开的页面，也会作为「内容片段」被 `index.html` 软导航加载（`js/main.js` 中的 `go()` / fetch 路由）。
+> 站点菜单使用 `js/main.js` 中的 `go()` 软导航。《血色王冠》入口会打开独立游戏页，左上角的返回按钮可回到三个故事入口。
 
 ## 通用功能（每个页面都有）
 
@@ -43,7 +44,7 @@ python -m http.server 8080
 npx serve .
 ```
 
-然后访问 <http://localhost:8080>。
+然后访问 <http://localhost:8080/choose.html>。点击第三张卡即可试玩《血色王冠》。游戏使用单线程 Godot 4.7.2 Web 导出，需要支持 WebGL 2 的浏览器。
 
 ## 免费部署到 GitHub Pages（无需租服务器）
 

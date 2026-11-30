@@ -659,6 +659,36 @@ img {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
+.crown-choice img.art {
+  object-position: 81% center;
+}
+
+.crown-choice .box-shade {
+  opacity: 1;
+  background: linear-gradient(180deg, transparent 24%, rgba(24, 17, 39, .9) 100%);
+}
+
+.crown-choice .box-text {
+  opacity: 1;
+  transform: none;
+}
+
+.crown-choice h3 {
+  font-size: clamp(14px, 1.4vw, 26px);
+  letter-spacing: .03em;
+  overflow-wrap: anywhere;
+}
+
+.crown-choice:not(:hover):not(:focus-visible) .box-text p,
+.crown-choice:not(:hover):not(:focus-visible) .box-cta {
+  display: none;
+}
+
+.crown-choice:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
 /* =====================================================================
    PTTLB PAGE (four navigation buttons)
    ===================================================================== */

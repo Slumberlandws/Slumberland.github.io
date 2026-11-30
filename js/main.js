@@ -27,8 +27,9 @@
       box1_desc: "Prelude to the Long Banquet",
       box2_title: "Slumberland",
       box2_desc: "The Last carnival",
-      box3_title: "Gallery",
-      box3_desc: "Unlock gorgeous artwork and collect every precious moment.",
+      crown_title: "The Bloodstained Crown",
+      crown_desc: "A Macbeth card adventure for one or two local players.",
+      crown_play: "Play online",
       choose_go: "Enter",
       // coming soon page
       cs_title: "Coming Soon",
@@ -108,8 +109,9 @@
       box1_desc: "《漫夜宴·序》",
       box2_title: "眠境",
       box2_desc: "《终焉狂欢》",
-      box3_title: "图鉴收藏",
-      box3_desc: "解锁精美插画，收藏每一份珍贵回忆。",
+      crown_title: "血色王冠",
+      crown_desc: "麦克白卡牌冒险 · 单人或同屏双人",
+      crown_play: "在线试玩",
       choose_go: "进入",
       // coming soon page
       cs_title: "敬请期待",
@@ -533,7 +535,7 @@
 
   /* ---------------- choose-page hover boxes navigation ---------------- */
   function initChooseBoxes() {
-    document.querySelectorAll(".choose-box").forEach((box) => {
+    document.querySelectorAll(".choose-box[data-target]").forEach((box) => {
       const target = box.getAttribute("data-target");
       box.setAttribute("tabindex", "0");
       // On coarse-pointer / no-hover devices (phones) there is no hover, so a

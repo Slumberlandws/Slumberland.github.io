@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211b23">
+  <title>血色王冠 · Slumberland</title>
+  <link rel="icon" href="index.icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #16121b; color: #eedfc5; }
+    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; font: 15px Georgia, "Songti SC", serif; }
+    nav { flex: none; display: flex; align-items: center; gap: 1rem; min-height: 36px; padding: env(safe-area-inset-top, 0px) max(.9rem, env(safe-area-inset-right, 0px)) 0 max(.9rem, env(safe-area-inset-left, 0px)); border-bottom: 1px solid #66523a; background: #211b23; }
+    a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { color: #ffdc99; text-decoration: underline; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    .back { gap: .4rem; }
+    .credits { margin-left: auto; color: #d6c6ad; font-size: .9em; }
+    iframe { width: 100%; flex: 1 1 auto; min-height: 0; border: 0; display: block; }
+    aside { display: none; }
+    @media (max-width: 680px) and (orientation: portrait) {
+      aside { display: block; text-align: center; font-size: .9em; padding: .3rem .5rem; background: #211b23; color: #d6c6ad; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="游戏导航">
+    <a class="back" href="../../choose.html"><span aria-hidden="true">←</span><span id="back">返回游戏选择</span></a>
+    <a class="credits" href="credits.html" target="_blank" rel="noopener" id="credits">制作与授权</a>
+  </nav>
+  <aside id="orientation">横屏游玩，卡牌文字更清楚。</aside>
+  <iframe id="game" src="player.html" title="血色王冠" allowfullscreen allow="fullscreen; autoplay; gamepad"></iframe>
+  <script>
+    const game = document.getElementById('game');
+    let english = false;
+    try { english = JSON.parse(localStorage.getItem('pttlb_prefs') || '{}').lang === 'en'; } catch {}
+    if (english) {
+      document.documentElement.lang = 'en';
+      document.title = 'The Bloodstained Crown · Slumberland';
+      document.querySelector('nav').setAttribute('aria-label', 'Game navigation');
+      document.getElementById('back').textContent = 'Back to games';
+      document.getElementById('credits').textContent = 'Credits & licenses';
+      document.getElementById('orientation').textContent = 'Rotate your screen for larger card text.';
+      game.title = 'The Bloodstained Crown';
+    }
+    window.addEventListener('message', (event) => {
+      if (event.origin === location.origin && event.source === game.contentWindow && event.data === 'bloodstained-crown:quit') {
+        location.replace(document.querySelector('.back').href);
+      }
+    });
+  </script>
+</body>
+</html>
